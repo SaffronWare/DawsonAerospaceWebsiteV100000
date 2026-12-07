@@ -1,475 +1,374 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DAC — Dawson Aerospace Club</title>
-<meta name="description" content="DAC is one of the largest student groups at Dawson College — entirely student-run, working across Avionics, Formula FRC, and Rocketry.">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/logo.png">
-<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta name="description" content="The Dawson Aerospace Club is a 50+ member, student-run engineering team at Dawson College working on avionics, Formula SAE, rocketry and Launch Canada.">
+<meta property="og:title" content="DAC — Dawson Aerospace Club">
+<meta property="og:description" content="Student-run aerospace engineering at Dawson College. Meis Manibus Astra.">
+<meta property="og:image" content="assets/photo1.jpg">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<script>document.documentElement.dataset.theme = localStorage.getItem("dac_theme") === "light" ? "light" : "dark"; document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="has-hero">
 
 <header class="site-header">
   <div class="wrap">
-    <a href="index.html" class="brand">
-      <img src="assets/logo.png" alt="DAC logo">
+    <a href="index.html" class="brand" aria-label="DAC home">
+      <img src="assets/logo.png" alt="">
       <span class="brand-text">DAC<span>Dawson Aerospace Club</span></span>
     </a>
-    <nav class="main-nav">
-      <a href="#who-we-are">Who We Are</a>
-      <a href="#projects">Projects</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
       <a href="#partners">Partners</a>
       <a href="#donate">Donate</a>
-      <a href="documentation.html">Documentation</a>
+      <a href="documentation.html">Documents</a>
       <a href="games.html">Games</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="header-actions">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.5 12H1.9M22.1 12h-2.6M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 14.2A8.5 8.5 0 119.8 3.5a6.8 6.8 0 1010.7 10.7z"/></svg>
+      <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.5 12H1.9M22.1 12h-2.6M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 14.2A8.5 8.5 0 119.8 3.5a6.8 6.8 0 1010.7 10.7z"/></svg>
       </button>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
-  <div class="mobile-nav" id="mobile-nav">
-    <a href="#who-we-are">Who We Are</a>
-    <a href="#projects">Projects</a>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <a href="#about">About</a>
+    <a href="#programs">Programs</a>
     <a href="#partners">Partners</a>
     <a href="#donate">Donate</a>
-    <a href="documentation.html">Documentation</a>
+    <a href="documentation.html">Documents</a>
     <a href="games.html">Games</a>
     <a href="#contact">Contact</a>
-  </div>
+  </nav>
 </header>
 
-<!-- ================= HERO — full-viewport photo ================= -->
-<div class="hero-photo" id="hero-photo">
-  <img id="hero-img" alt="Dawson Aerospace Club team photo">
-  <div class="scroll-cue">Scroll
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
-  </div>
-  <div class="hero-overlay">
-    <div class="wrap">
-      <div class="eyebrow">Dawson College · Student Aerospace &amp; Robotics</div>
-      <h1>One of the largest student groups at Dawson College.</h1>
-      <p>With over 50 members, the Dawson Aerospace Club is one of the largest student groups at Dawson College. We are entirely student-run and led with some adult supervision. We aim to create a space where all students from various fields can come together and learn. We're building a community of Innovators and Builders to take on the future's most important challenges. Whether it's the electrification of technology or exploring the cosmos, Dawson students will be prepared to tackle them.</p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-ghost">See Our Projects</a>
-        <a href="#who-we-are" class="btn btn-ghost">Who We Are</a>
-        <a href="#contact" class="btn btn-primary">Join Us</a>
-      </div>
-    </div>
-  </div>
-</div>
+<main>
 
-<!-- ================= WHO WE ARE ================= -->
-<section class="section" id="who-we-are">
-  <div class="wrap about-grid">
-    <div>
-      <div class="eyebrow">Who We Are</div>
-      <h2>University-level engineering for CEGEP students</h2>
-      <p>Historically, advanced engineering challenges like Launch Canada and Formula SAE have been dominated by university teams—in fact, no CEGEP has ever competed in either. We are changing that. By bringing these high-level projects to the CEGEP level, we aim to give our members a head start and fast-track their path into the industry.</p>
-      <div class="pillars">
-        <div class="pillar">
-          <div class="pillar-mark">01</div>
-          <div>
-            <h3>Student-run, 50+ members strong</h3>
-            <p>One of the largest student groups at Dawson, led and operated entirely by students with some adult supervision.</p>
-          </div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-mark">02</div>
-          <div>
-            <h3>A space for every field</h3>
-            <p>We bring together students from all kinds of backgrounds and give them a place to learn hands-on, together.</p>
-          </div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-mark">03</div>
-          <div>
-            <h3>Building toward the future</h3>
-            <p>A community of innovators and builders preparing to tackle the future's biggest challenges — from electrifying technology to exploring the cosmos.</p>
-          </div>
-        </div>
+<!-- ================= HERO ================= -->
+<!-- The hero photo is assets/photo1.jpg — replace that file to change it. -->
+<section class="hero">
+  <div class="hero-media">
+    <img id="hero-img" src="assets/photo1.jpg" alt="Members of the Dawson Aerospace Club" fetchpriority="high">
+  </div>
+  <div class="hero-content">
+    <div class="wrap">
+      <div class="eyebrow">Dawson College · Montreal</div>
+      <h1>With our own hands, <em>to the stars.</em></h1>
+      <p class="hero-lead">The Dawson Aerospace Club is a student-run engineering team building aircraft, rockets and race cars — and the first CEGEP team taking on university-level competitions.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Join the club
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#programs" class="btn btn-light">Explore our programs</a>
       </div>
-    </div>
-    <div>
-      <div class="photo-slot bracket about-photo" data-photo-slot="who-we-are" data-photo-label="Team / shop photo">
-        <div class="tick-tr"></div><div class="tick-bl"></div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>50+</strong><span>Active members</span></div>
+        <div class="hero-stat"><strong>4</strong><span>Engineering programs</span></div>
+        <div class="hero-stat"><strong>100%</strong><span>Student-run</span></div>
+        <div class="hero-stat"><strong>1st</strong><span>CEGEP aiming for FSAE &amp; Launch Canada</span></div>
       </div>
-      <div class="about-photo-caption"><strong>Meis Manibus Astra</strong> — "With my own hands, to the stars."</div>
     </div>
   </div>
 </section>
 
-<!-- ================= PROJECTS — horizontal division panels ================= -->
-<section id="projects">
-  <div class="division-scroller" id="division-scroller">
-
-    <!-- 1. Avionics -->
-    <article class="division-panel">
-      <div class="panel-header">
-        <div class="wrap">
-          <div class="panel-header-text">
-            <h2>Avionics</h2>
-            <p>Flight computers, sensors, telemetry, and the embedded software and control systems that fly on everything the club builds.</p>
-          </div>
-          <div class="division-code-badge">DIV / AV</div>
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <div class="eyebrow">Who we are</div>
+      <h2>University-level engineering, for CEGEP students.</h2>
+      <p>Advanced challenges like Launch Canada and Formula SAE have always been dominated by university teams — no CEGEP has ever competed in either. We're changing that. By bringing these projects to the CEGEP level, we give our members a head start and a faster path into industry.</p>
+      <div class="pillars">
+        <div class="pillar card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg></div>
+          <div><h3>Student-run, 50+ strong</h3><p>One of the largest student groups at Dawson, led and operated by students with some adult supervision.</p></div>
+        </div>
+        <div class="pillar card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+          <div><h3>A space for every field</h3><p>Students from every program come together to learn hands-on — no prior experience needed.</p></div>
+        </div>
+        <div class="pillar card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5c3 2.4 4.5 5.6 4.5 9.5l-2 4.5h-5l-2-4.5c0-3.9 1.5-7.1 4.5-9.5z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M9.5 16.5L7 20l3-1M14.5 16.5L17 20l-3-1M12 18v3.5"/></svg></div>
+          <div><h3>Built for what's next</h3><p>From the electrification of transport to exploring the cosmos, we prepare students for tomorrow's biggest challenges.</p></div>
         </div>
       </div>
-      <div class="panel-body">
-        <div class="wrap panel-grid">
-          <div class="panel-text">
-            <div class="panel-current-label">Current Project</div>
-            <h3>Janice — RC Plane Restoration</h3>
-            <p>The first official project of the Dawson Aerospace Club is the restoration of our RC airplane: Janice. Janice was a gas-powered, single-cylinder plane. We decided the best way to get her flying again was to fully electrify her. We applied to The Dawson Foundation and got a SEEDS grant to allow us to purchase the parts we needed. A lot had to go into this project, whether it was redesigning the nose for the new motor, gutting the interior to allow for new hardware or creating an on-board flight controller from scratch.</p>
-            <div class="panel-future-block">
-              <div class="panel-future-label">Future Project</div>
-              <h4>To Be Announced</h4>
-              <p>Our next Avionics build is being scoped. Photos land here once it's underway.</p>
-            </div>
-          </div>
-          <div>
-            <div class="panel-photos">
-              <div class="photo-slot bracket" data-photo-slot="avionics-current-1" data-photo-label="Janice — main photo"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-              <div class="photo-slot bracket" data-photo-slot="avionics-current-2" data-photo-label="Janice — photo 2"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-              <div class="photo-slot bracket" data-photo-slot="avionics-current-3" data-photo-label="Janice — photo 3"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-            </div>
-            <div class="photo-slot bracket panel-photo-future" data-photo-slot="avionics-future-1" data-photo-label="Future Avionics project photo"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 2. Formula SAE -->
-    <article class="division-panel">
-      <div class="panel-header">
-        <div class="wrap">
-          <div class="panel-header-text">
-            <h2>Formula SAE</h2>
-            <p>The start of a competition Formula SAE racecar — mechanical design, CAD, manufacturing, and controls.</p>
-          </div>
-          <div class="division-code-badge">DIV / FRC</div>
-        </div>
-      </div>
-      <div class="panel-body">
-        <div class="wrap panel-grid">
-          <div class="panel-text">
-            <div class="panel-current-label">Current Project</div>
-            <h3>Formula SAE</h3>
-            <p>The world is electrifying fast; nowhere is that more apparent than the automobile industry. 20 years ago, electric cars were a distant idea akin to flying cars; now they are approaching the norm. The Dawson Aerospace Club intends to participate in the FSAE competition next year. Among us are many motivated mechanical engineering techs who have found a practical way to use what they've learned.</p>
-            <div class="panel-future-block">
-              <div class="panel-future-label">Future Project</div>
-              <h4>FSAE competition</h4>
-              <p>Every year the SAE hosts a competition where all FSAE teams compete in various technical categories. Long term, we would like to compete in this competition on behalf of Dawson College, a feat no CEGEP has ever achieved.</p>
-            </div>
-          </div>
-          <div>
-            <div class="panel-photos">
-              <div class="photo-slot bracket" data-photo-slot="formula-frc-current-1" data-photo-label="FRC — main photo"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-              <div class="photo-slot bracket" data-photo-slot="formula-frc-current-2" data-photo-label="FRC — photo 2"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-              <div class="photo-slot bracket" data-photo-slot="formula-frc-current-3" data-photo-label="FRC — photo 3"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-            </div>
-            <div class="photo-slot bracket panel-photo-future" data-photo-slot="formula-frc-future-1" data-photo-label="FSAE photo"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 3. Rocketry -->
-    <article class="division-panel">
-      <div class="panel-header">
-        <div class="wrap">
-          <div class="panel-header-text">
-            <h2>Rocketry</h2>
-            <p>Airframe design, aerodynamics, recovery systems, and simulation, plus propulsion-related research within safe, legal, educational limits.</p>
-          </div>
-          <div class="division-code-badge">DIV / RKT</div>
-        </div>
-      </div>
-      <div class="panel-body">
-        <div class="wrap panel-grid">
-          <div class="panel-text">
-            <div class="panel-current-label">Current Project</div>
-            <h3>Amateur Rocketry Program</h3>
-            <p>The DAC serves as the primary hub for amateur rocketry at Dawson College. Whether you're interested in getting your CAR/ACF certification, learning about rocket motors or just generally interested in the field, this is the place for you. As the barrier to space continues to break down, Canada must have a part in this new industry. Our members continue to learn and gain experience in preparation for Launch Canada Junior next year.</p>
-            <div class="panel-future-block">
-              <div class="panel-future-label">Future Project</div>
-              <h4>Further CAR/ACF certification</h4>
-              <p>Many members are interested in getting up to an L3 certification.  This takes a tremendous amount of time, energy and money.  The DAC will continue to support its members as they grow into experts in their domain.  </p>
-            </div>
-          </div>
-          <div>
-            <div class="panel-photos">
-              <div class="photo-slot bracket" data-photo-slot="rocketry-current-1" data-photo-label="Rocketry — main photo"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-              <div class="photo-slot bracket" data-photo-slot="rocketry-current-2" data-photo-label="Rocketry — photo 2"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-              <div class="photo-slot bracket" data-photo-slot="rocketry-current-3" data-photo-label="Rocketry — photo 3"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-            </div>
-            <div class="photo-slot bracket panel-photo-future" data-photo-slot="rocketry-future-1" data-photo-label="Launch Canada photo"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 4. Launch Canada -->
-    <article class="division-panel">
-      <div class="panel-header">
-        <div class="wrap">
-          <div class="panel-header-text">
-            <h2>Launch Canada</h2>
-            <p>The first CEGEP team to compete in Canada's premier intercollegiate rocketry competition.</p>
-          </div>
-          <div class="division-code-badge">DIV / LC</div>
-        </div>
-      </div>
-      <div class="panel-body">
-        <div class="wrap panel-grid">
-          <div class="panel-text">
-            <div class="panel-current-label">Current Project</div>
-            <h3>Launch Canada Challenge</h3>
-            <p>Launch Canada is the largest student rocketry competition in Canada, and we intend to be the first CEGEP students to compete in it. We are building an experienced team to compete in Launch Canada Junior as a stepping stone toward full university-level high-altitude competition entry.</p>
-            <div class="panel-future-block">
-              <div class="panel-future-label">Future Expansion</div>
-              <h4>Competing in the larger Launch Canada</h4>
-              <p>Launch Canada Junior is a stepping stone to the larger Launch Canada competition. Once we have proven our ability to successfully build and launch a rocket to Launch Canada and Dawson College, we will aim to participate in Launch Canada on the same level as other universities.</p>
-            </div>
-          </div>
-          <div>
-            <div class="panel-photos">
-              <div class="photo-slot bracket" data-photo-slot="launch-canada-1" data-photo-label="Launch Canada — Rocket Assembly"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-              <div class="photo-slot bracket" data-photo-slot="launch-canada-2" data-photo-label="Launch Canada — Field Test"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-              <div class="photo-slot bracket" data-photo-slot="launch-canada-3" data-photo-label="Launch Canada — Launch Pad"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-            </div>
-            <div class="photo-slot bracket panel-photo-future" data-photo-slot="launch-canada-future-1" data-photo-label="Competition Launch photo"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-  </div>
-
-  <!-- Division Navigation Controls -->
-  <div class="division-nav">
-    <div class="division-nav-inner">
-      <button class="division-arrow" id="division-prev" aria-label="Previous division">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg>
-      </button>
-      <div class="division-dots">
-        <button class="division-dot active" aria-label="Avionics"></button>
-        <button class="division-dot" aria-label="Formula FRC"></button>
-        <button class="division-dot" aria-label="Rocketry"></button>
-        <button class="division-dot" aria-label="Launch Canada"></button>
-      </div>
-      <button class="division-arrow" id="division-next" aria-label="Next division">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
     </div>
+    <figure class="about-figure reveal">
+      <div class="photo-slot about-photo" data-photo-slot="who-we-are" data-photo-label="Team / shop photo"></div>
+      <figcaption><strong>Meis Manibus Astra</strong> — “With my own hands, to the stars.”</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= PROGRAMS ================= -->
+<section class="section section-alt" id="programs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Programs</div>
+      <h2>Four teams. One shop. Real hardware.</h2>
+      <p>Every member joins a program and works on real builds — from flight controllers to rocket airframes.</p>
+    </div>
+
+    <div class="program-tabs" role="tablist" aria-label="Programs">
+      <button class="program-tab" role="tab" id="tab-avionics" aria-controls="panel-avionics" aria-selected="true">Avionics <span class="tab-code">AV</span></button>
+      <button class="program-tab" role="tab" id="tab-fsae" aria-controls="panel-fsae" aria-selected="false">Formula SAE <span class="tab-code">FSAE</span></button>
+      <button class="program-tab" role="tab" id="tab-rocketry" aria-controls="panel-rocketry" aria-selected="false">Rocketry <span class="tab-code">RKT</span></button>
+      <button class="program-tab" role="tab" id="tab-launch" aria-controls="panel-launch" aria-selected="false">Launch Canada <span class="tab-code">LC</span></button>
+    </div>
+
+    <!-- Avionics -->
+    <article class="program-panel" id="panel-avionics" role="tabpanel" aria-labelledby="tab-avionics">
+      <div class="program-copy">
+        <span class="badge">Current project</span>
+        <h3>Janice — RC plane restoration</h3>
+        <p class="program-kicker">Flight computers, sensors, telemetry, and the embedded software that flies on everything we build.</p>
+        <p>Our first official project: Janice, a gas-powered single-cylinder RC plane we're fully electrifying. Funded by a SEEDS grant from The Dawson Foundation, the team redesigned the nose for a new motor, gutted the interior for new hardware, and is building an on-board flight controller from scratch.</p>
+        <div class="program-next card">
+          <span class="badge badge-muted">Up next</span>
+          <h4>To be announced</h4>
+          <p>Our next avionics build is being scoped now. Photos land here once it's underway.</p>
+        </div>
+      </div>
+      <div>
+        <div class="program-gallery">
+          <div class="photo-slot" data-photo-slot="avionics-current-1" data-photo-label="Janice — main photo"></div>
+          <div class="photo-slot" data-photo-slot="avionics-current-2" data-photo-label="Janice — photo 2"></div>
+          <div class="photo-slot" data-photo-slot="avionics-current-3" data-photo-label="Janice — photo 3"></div>
+        </div>
+        <div class="photo-slot program-gallery-wide" data-photo-slot="avionics-future-1" data-photo-label="Avionics bay"></div>
+      </div>
+    </article>
+
+    <!-- Formula SAE -->
+    <article class="program-panel" id="panel-fsae" role="tabpanel" aria-labelledby="tab-fsae">
+      <div class="program-copy">
+        <span class="badge">Current project</span>
+        <h3>Formula SAE</h3>
+        <p class="program-kicker">The start of a competition Formula SAE race car — mechanical design, CAD, manufacturing, and controls.</p>
+        <p>The world is electrifying fast, and nowhere more than the auto industry. Twenty years ago electric cars were a distant idea; now they're approaching the norm. Many of our members are mechanical engineering technology students who've found a practical way to put what they've learned to work.</p>
+        <div class="program-next card">
+          <span class="badge badge-muted">Up next</span>
+          <h4>The FSAE competition</h4>
+          <p>Every year SAE hosts a competition where Formula SAE teams compete across technical categories. Our long-term goal: compete on behalf of Dawson College — something no CEGEP has ever done.</p>
+        </div>
+      </div>
+      <div>
+        <div class="program-gallery">
+          <div class="photo-slot" data-photo-slot="formula-frc-current-1" data-photo-label="Formula SAE — main photo"></div>
+          <div class="photo-slot" data-photo-slot="formula-frc-current-2" data-photo-label="Formula SAE — photo 2"></div>
+          <div class="photo-slot" data-photo-slot="formula-frc-current-3" data-photo-label="Formula SAE — photo 3"></div>
+        </div>
+        <div class="photo-slot program-gallery-wide" data-photo-slot="formula-frc-future-1" data-photo-label="Formula SAE car"></div>
+      </div>
+    </article>
+
+    <!-- Rocketry -->
+    <article class="program-panel" id="panel-rocketry" role="tabpanel" aria-labelledby="tab-rocketry">
+      <div class="program-copy">
+        <span class="badge">Current project</span>
+        <h3>Amateur rocketry program</h3>
+        <p class="program-kicker">Airframe design, aerodynamics, recovery systems and simulation — within safe, legal, educational limits.</p>
+        <p>DAC is the hub for amateur rocketry at Dawson College. Whether you want your CAR/ACF certification, want to learn about rocket motors, or are just curious about the field, this is the place for you. As the barrier to space keeps falling, Canada needs a part in this new industry — and our members are getting ready for Launch Canada Junior.</p>
+        <div class="program-next card">
+          <span class="badge badge-muted">Up next</span>
+          <h4>Higher CAR/ACF certifications</h4>
+          <p>Many members are working toward an L3 certification, which takes serious time, energy and money. The DAC will keep supporting members as they grow into experts.</p>
+        </div>
+      </div>
+      <div>
+        <div class="program-gallery">
+          <div class="photo-slot" data-photo-slot="rocketry-current-1" data-photo-label="Rocketry — main photo"></div>
+          <div class="photo-slot" data-photo-slot="rocketry-current-2" data-photo-label="Rocketry — photo 2"></div>
+          <div class="photo-slot" data-photo-slot="rocketry-current-3" data-photo-label="Rocketry — photo 3"></div>
+        </div>
+        <div class="photo-slot program-gallery-wide" data-photo-slot="rocketry-future-1" data-photo-label="Dawson shop"></div>
+      </div>
+    </article>
+
+    <!-- Launch Canada -->
+    <article class="program-panel" id="panel-launch" role="tabpanel" aria-labelledby="tab-launch">
+      <div class="program-copy">
+        <span class="badge">Current project</span>
+        <h3>Launch Canada Challenge</h3>
+        <p class="program-kicker">Aiming to be the first CEGEP team at Canada's premier student rocketry competition.</p>
+        <p>Launch Canada is the largest student rocketry competition in the country, and we intend to be the first CEGEP students to compete. We're building an experienced team for Launch Canada Junior as a stepping stone toward full university-level, high-altitude competition.</p>
+        <div class="program-next card">
+          <span class="badge badge-muted">Up next</span>
+          <h4>The full Launch Canada competition</h4>
+          <p>Once we've proven we can build and fly a rocket at Launch Canada Junior, we'll compete in the main event on the same level as university teams.</p>
+        </div>
+      </div>
+      <div>
+        <div class="program-gallery">
+          <div class="photo-slot" data-photo-slot="launch-canada-1" data-photo-label="Launch Canada — rocket"></div>
+          <div class="photo-slot" data-photo-slot="launch-canada-2" data-photo-label="Launch Canada — rocket 2"></div>
+          <div class="photo-slot" data-photo-slot="launch-canada-3" data-photo-label="Launch Canada — rocket 3"></div>
+        </div>
+        <div class="photo-slot program-gallery-wide" data-photo-slot="launch-canada-future-1" data-photo-label="Launch Canada competition"></div>
+      </div>
+    </article>
   </div>
 </section>
 
 <!-- ================= PARTNERS ================= -->
 <section class="section" id="partners">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Partners</div>
       <h2>Built with the support of our sponsors.</h2>
-      <p>Materials, components, machine time, and funding from the organizations below make our build schedule possible.</p>
+      <p>Materials, components, software and funding from these organizations keep our builds moving.</p>
     </div>
 
-    <div class="partner-grid">
-      <div data-sponsor-slot="sponsor-1">
-        <div class="photo-slot bracket partner-photo" data-photo-slot="sponsor-1" data-photo-label="Sponsor Logo"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-        <div class="partner-name" data-sponsor-name></div>
-      </div>
-      <div data-sponsor-slot="sponsor-2">
-        <div class="photo-slot bracket partner-photo" data-photo-slot="sponsor-2" data-photo-label="Sponsor Logo"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-        <div class="partner-name" data-sponsor-name></div>
-      </div>
-      <div data-sponsor-slot="sponsor-3">
-        <div class="photo-slot bracket partner-photo" data-photo-slot="sponsor-3" data-photo-label="Sponsor Logo"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-        <div class="partner-name" data-sponsor-name></div>
-      </div>
-      <div data-sponsor-slot="sponsor-4">
-        <div class="photo-slot bracket partner-photo" data-photo-slot="sponsor-4" data-photo-label="Sponsor Logo"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-        <div class="partner-name" data-sponsor-name></div>
-      </div>
+    <!-- Sponsor logos, names and links are managed from admin.html. Empty slots stay hidden. -->
+    <div class="partner-grid reveal">
+      <a class="partner-card card card-link" data-sponsor-slot="sponsor-1"><div class="photo-slot fit-contain" data-photo-slot="sponsor-1" data-photo-label="Sponsor logo"></div><div class="partner-name"><span data-sponsor-name></span></div></a>
+      <a class="partner-card card card-link" data-sponsor-slot="sponsor-2"><div class="photo-slot fit-contain" data-photo-slot="sponsor-2" data-photo-label="Sponsor logo"></div><div class="partner-name"><span data-sponsor-name></span></div></a>
+      <a class="partner-card card card-link" data-sponsor-slot="sponsor-3"><div class="photo-slot fit-contain" data-photo-slot="sponsor-3" data-photo-label="Sponsor logo"></div><div class="partner-name"><span data-sponsor-name></span></div></a>
+      <a class="partner-card card card-link" data-sponsor-slot="sponsor-4"><div class="photo-slot fit-contain" data-photo-slot="sponsor-4" data-photo-label="Sponsor logo"></div><div class="partner-name"><span data-sponsor-name></span></div></a>
+      <a class="partner-card card card-link" data-sponsor-slot="sponsor-5"><div class="photo-slot fit-contain" data-photo-slot="sponsor-5" data-photo-label="Sponsor logo"></div><div class="partner-name"><span data-sponsor-name></span></div></a>
+      <a class="partner-card card card-link" data-sponsor-slot="sponsor-6"><div class="photo-slot fit-contain" data-photo-slot="sponsor-6" data-photo-label="Sponsor logo"></div><div class="partner-name"><span data-sponsor-name></span></div></a>
+      <a class="partner-card-cta" href="mailto:dawsonaeroclub@gmail.com?subject=Sponsoring%20DAC">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+        <strong>Your logo here</strong>
+        <span>Become a partner</span>
+      </a>
     </div>
 
-    <div class="partner-cta bracket">
-      <div class="tick-tr"></div><div class="tick-bl"></div>
+    <div class="sponsor-banner card reveal">
       <div>
         <h3>Interested in sponsoring DAC?</h3>
-        <p>We put together a sponsorship package covering visibility, hardware access, and reporting for every tier.</p>
+        <p>Our sponsorship package covers visibility, hardware access, and reporting for every tier. Available in English and French.</p>
       </div>
-      <a href="#contact" class="btn btn-primary">Request Sponsorship Package</a>
+      <div class="sponsor-banner-actions">
+        <a href="assets/DAC%20Sponsorship%20Package%20-%20ENG%20(1)-2.pdf" target="_blank" rel="noopener" class="btn btn-primary">Sponsorship package</a>
+        <a href="assets/DAC%20Document%20De%20Partenariat%20-%20FR-2.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Version française</a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ================= DONATE ================= -->
-<section class="section" id="donate">
+<section class="section section-alt" id="donate">
   <div class="wrap donate-grid">
-    <div>
+    <div class="photo-slot donate-photo reveal" data-photo-slot="donate" data-photo-label="Donate section photo"></div>
+    <div class="reveal">
       <div class="eyebrow">Donate</div>
-      <h2>Support us directly with a donation!</h2>
-      <p>Not every cost fits a sponsorship package. Individual donations cover consumables, travel to competitions, and the small parts that keep a build from stalling.</p>
-    </div>
-    <div>
-      <div class="photo-slot bracket donate-photo" data-photo-slot="donate" data-photo-label="Donate section photo"><div class="tick-tr"></div><div class="tick-bl"></div></div>
-      <div class="donate-panel bracket">
-        <div class="tick-tr"></div><div class="tick-bl"></div>
-        <h3>Make a donation</h3>
-        <p>Donations are processed through our university's student organization fund. You'll get a confirmation and, on request, a receipt for your records.</p>
-        <a href="mailto:dawsonaeroclub@gmail.com?subject=DAC%20Donation%20Inquiry" class="btn btn-primary">Donate by Email Request</a>
-        <p class="form-note">Prefer another method, or a recurring gift? Contact us and we'll set it up.</p>
-      </div>
+      <h2>Support us directly.</h2>
+      <p>Not every cost fits a sponsorship package. Individual donations go straight into the build:</p>
+      <ul class="donate-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Consumables and the small parts that keep a build from stalling</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Travel and registration for competitions</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Certifications and training for members</li>
+      </ul>
+      <a href="mailto:dawsonaeroclub@gmail.com?subject=DAC%20Donation%20Inquiry" class="btn btn-primary">Make a donation
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="form-note">Email us and we'll walk you through it. You'll get a confirmation and, on request, a receipt. Recurring gifts welcome.</p>
     </div>
   </div>
 </section>
 
 <!-- ================= CONTACT ================= -->
-<section class="section" id="contact" style="border-bottom:none;">
+<section class="section" id="contact">
   <div class="wrap">
-    <div class="section-head" style="text-align: center; max-width: 700px; margin: 0 auto 3rem auto;">
-      <div class="eyebrow">Contact Us</div>
+    <div class="section-head center reveal">
+      <div class="eyebrow">Contact</div>
       <h2>Get in touch with the team.</h2>
-      <p>Whether you're a prospective member, sponsor, or collaborator, connect with us through any of our official channels below.</p>
+      <p>Prospective member, sponsor or collaborator — reach us through any of the channels below.</p>
     </div>
 
-    <!-- Direct Email & Location Cards -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
-      
-      <!-- Primary Club Email Card -->
-      <a href="mailto:dawsonaeroclub@gmail.com" class="bracket" style="display: block; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 2rem; color: inherit; text-decoration: none; transition: all 0.2s ease-in-out;" onmouseover="this.style.borderColor='#0066cc'; this.style.transform='translateY(-3px)';" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.15)'; this.style.transform='none';">
-        <div class="tick-tr"></div><div class="tick-bl"></div>
-        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-          <div style="background: rgba(0, 102, 204, 0.2); color: #0066cc; padding: 0.75rem; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>
-          </div>
-          <div>
-            <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; font-weight: 600;">Club Email</div>
-            <div style="font-size: 1.15rem; font-weight: 700; color: #ffffff;">General Inquiries</div>
-          </div>
-        </div>
-        <div style="font-size: 1.1rem; font-family: var(--font-mono, monospace); word-break: break-all; color: #66b2ff;">dawsonaeroclub@gmail.com</div>
+    <div class="contact-grid reveal">
+      <a href="mailto:dawsonaeroclub@gmail.com" class="contact-card card card-link">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg></div>
+        <div><div class="contact-label">Club email</div><div class="contact-title">General inquiries</div></div>
+        <div class="contact-value">dawsonaeroclub@gmail.com</div>
       </a>
-
-      <!-- President Email Card -->
-      <a href="mailto:nicholastirschler@gmail.com" class="bracket" style="display: block; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 2rem; color: inherit; text-decoration: none; transition: all 0.2s ease-in-out;" onmouseover="this.style.borderColor='#0066cc'; this.style.transform='translateY(-3px)';" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.15)'; this.style.transform='none';">
-        <div class="tick-tr"></div><div class="tick-bl"></div>
-        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-          <div style="background: rgba(0, 102, 204, 0.2); color: #0066cc; padding: 0.75rem; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 16.9v2.7a1.6 1.6 0 01-1.7 1.6 15.8 15.8 0 01-6.9-2.5 15.6 15.6 0 01-4.8-4.8 15.8 15.8 0 01-2.5-6.9A1.6 1.6 0 016.2 5H8.9a1.6 1.6 0 011.6 1.4c.1.9.3 1.8.6 2.7a1.6 1.6 0 01-.4 1.7L9.6 12a12.7 12.7 0 004.8 4.8l1.2-1.2a1.6 1.6 0 011.7-.4c.9.3 1.8.5 2.7.6a1.6 1.6 0 011.5 1.7z"/></svg>
-          </div>
-          <div>
-            <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; font-weight: 600;">Leadership</div>
-            <div style="font-size: 1.15rem; font-weight: 700; color: #ffffff;">President's Desk</div>
-          </div>
-        </div>
-        <div style="font-size: 1.1rem; font-family: var(--font-mono, monospace); word-break: break-all; color: #66b2ff;">nicholastirschler@gmail.com</div>
+      <a href="mailto:nicholastirschler@gmail.com" class="contact-card card card-link">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></div>
+        <div><div class="contact-label">Leadership</div><div class="contact-title">President</div></div>
+        <div class="contact-value">nicholastirschler@gmail.com</div>
       </a>
-
-      <!-- Campus Location Card -->
-      <div class="bracket" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 2rem;">
-        <div class="tick-tr"></div><div class="tick-bl"></div>
-        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-          <div style="background: rgba(0, 102, 204, 0.2); color: #0066cc; padding: 0.75rem; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0112 2a7 7 0 017 7.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
-          </div>
-          <div>
-            <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; font-weight: 600;">Location</div>
-            <div style="font-size: 1.15rem; font-weight: 700; color: #ffffff;">Campus Base</div>
-          </div>
-        </div>
-        <div style="font-size: 1.1rem; font-weight: 600; color: #ffffff;">Dawson College, Montreal</div>
+      <div class="contact-card card">
+        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0112 2a7 7 0 017 7.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg></div>
+        <div><div class="contact-label">Location</div><div class="contact-title">Campus base</div></div>
+        <div class="contact-value plain">Dawson College, Montreal</div>
       </div>
-
     </div>
 
-    <!-- Prominent Social Media Cards Grid -->
-    <div style="text-align: center; margin-bottom: 1.5rem;">
-      <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Follow &amp; Join Our Community</h3>
-      <p style="opacity: 0.8;">All major communication is done through instagram, all comunication and planning is done through discord, our codebase is public on github, follow on linkedin for the larp.  </p>
+    <div class="social-head reveal">
+      <h3>Follow &amp; join the community</h3>
+      <p>Announcements go out on Instagram, day-to-day planning happens on Discord, our code is public on GitHub, and club news lands on LinkedIn.</p>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;">
-      
-      <!-- Instagram -->
-      <a href="https://www.instagram.com/dc_aero_club?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.75rem 1rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; color: inherit; text-decoration: none; transition: all 0.2s ease-in-out;" onmouseover="this.style.borderColor='#E1306C'; this.style.background='rgba(225, 48, 108, 0.1)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.15)'; this.style.background='rgba(255, 255, 255, 0.03)'; this.style.transform='none';">
-        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom: 0.75rem;"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
-        <span style="font-size: 1.2rem; font-weight: 700;">Instagram</span>
-        <span style="font-size: 0.85rem; opacity: 0.7; margin-top: 0.25rem;">@dc_aero_club</span>
+    <div class="social-grid reveal">
+      <a href="https://www.instagram.com/dc_aero_club" target="_blank" rel="noopener" class="social-card card card-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+        <div><strong>Instagram</strong><span>@dc_aero_club</span></div>
       </a>
-      
-      <!-- Discord -->
-      <a href="https://discord.gg/kWZ3e8mYua" target="_blank" rel="noopener" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.75rem 1rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; color: inherit; text-decoration: none; transition: all 0.2s ease-in-out;" onmouseover="this.style.borderColor='#5865F2'; this.style.background='rgba(88, 101, 242, 0.1)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.15)'; this.style.background='rgba(255, 255, 255, 0.03)'; this.style.transform='none';">
-        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom: 0.75rem;"><path d="M8 5.4C6 5.9 4.6 6.7 4.6 6.7c-1.4 3-1.7 6.2-1.5 9.4 0 0 1.6 1.5 4.4 1.8l.7-1.2c-1.3-.4-2.1-1-2.1-1s.2.1.5.3c0 0 1.7.9 4.4.9s4.4-.9 4.4-.9c.3-.2.5-.3.5-.3s-.8.6-2.1 1l.7 1.2c2.8-.3 4.4-1.8 4.4-1.8.3-3.6-.5-6.8-1.5-9.4 0 0-1.4-1.2-3.8-1.7l-.6 1.1c-2-.4-3.7-.4-5.6 0z"/><circle cx="9" cy="12.3" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="12.3" r="1" fill="currentColor" stroke="none"/></svg>
-        <span style="font-size: 1.2rem; font-weight: 700;">Discord</span>
-        <span style="font-size: 0.85rem; opacity: 0.7; margin-top: 0.25rem;">DAC Server</span>
+      <a href="https://discord.gg/kWZ3e8mYua" target="_blank" rel="noopener" class="social-card card card-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 5.4C6 5.9 4.6 6.7 4.6 6.7c-1.4 3-1.7 6.2-1.5 9.4 0 0 1.6 1.5 4.4 1.8l.7-1.2c-1.3-.4-2.1-1-2.1-1s.2.1.5.3c0 0 1.7.9 4.4.9s4.4-.9 4.4-.9c.3-.2.5-.3.5-.3s-.8.6-2.1 1l.7 1.2c2.8-.3 4.4-1.8 4.4-1.8.3-3.6-.5-6.8-1.5-9.4 0 0-1.4-1.2-3.8-1.7l-.6 1.1c-2-.4-3.7-.4-5.6 0z"/><circle cx="9" cy="12.3" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="12.3" r="1" fill="currentColor" stroke="none"/></svg>
+        <div><strong>Discord</strong><span>Join the server</span></div>
       </a>
-      
-      <!-- GitHub -->
-      <a href="https://github.com/SaffronWare/DawsonAerospaceCode" target="_blank" rel="noopener" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.75rem 1rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; color: inherit; text-decoration: none; transition: all 0.2s ease-in-out;" onmouseover="this.style.borderColor='#ffffff'; this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.15)'; this.style.background='rgba(255, 255, 255, 0.03)'; this.style.transform='none';">
-        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom: 0.75rem;"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2-.2 4-1 4-4.5a3.5 3.5 0 00-1-2.5c.3-1 .3-2 0-3 0 0-.8-.3-2.8 1a10 10 0 00-5.4 0C7.3 4.7 6.5 5 6.5 5c-.3 1-.3 2 0 3a3.5 3.5 0 00-1 2.5c0 3.5 2 4.3 4 4.5-.6.6-.5 1-.5 2V21"/></svg>
-        <span style="font-size: 1.2rem; font-weight: 700;">GitHub</span>
-        <span style="font-size: 0.85rem; opacity: 0.7; margin-top: 0.25rem;">DawsonAerospaceCode</span>
+      <a href="https://github.com/SaffronWare/DawsonAerospaceCode" target="_blank" rel="noopener" class="social-card card card-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2-.2 4-1 4-4.5a3.5 3.5 0 00-1-2.5c.3-1 .3-2 0-3 0 0-.8-.3-2.8 1a10 10 0 00-5.4 0C7.3 4.7 6.5 5 6.5 5c-.3 1-.3 2 0 3a3.5 3.5 0 00-1 2.5c0 3.5 2 4.3 4 4.5-.6.6-.5 1-.5 2V21"/></svg>
+        <div><strong>GitHub</strong><span>DawsonAerospaceCode</span></div>
       </a>
-
-      <!-- LinkedIn -->
-      <a href="https://www.linkedin.com/company/dawson-aerospace-club/posts/?feedView=all" target="_blank" rel="noopener" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.75rem 1rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; color: inherit; text-decoration: none; transition: all 0.2s ease-in-out;" onmouseover="this.style.borderColor='#0A66C2'; this.style.background='rgba(10, 102, 194, 0.1)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.15)'; this.style.background='rgba(255, 255, 255, 0.03)'; this.style.transform='none';">
-        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom: 0.75rem;"><rect x="3" y="3" width="18" height="18" rx="2.5"/><line x1="7.5" y1="10" x2="7.5" y2="17"/><circle cx="7.5" cy="7" r="0.6" fill="currentColor"/><path d="M11.5 17v-4a2.5 2.5 0 015 0v4"/><line x1="11.5" y1="10" x2="11.5" y2="17"/></svg>
-        <span style="font-size: 1.2rem; font-weight: 700;">LinkedIn</span>
-        <span style="font-size: 0.85rem; opacity: 0.7; margin-top: 0.25rem;">Dawson Aerospace Club</span>
+      <a href="https://www.linkedin.com/company/dawson-aerospace-club/" target="_blank" rel="noopener" class="social-card card card-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10v7M11.5 17v-4a2.5 2.5 0 015 0v4M11.5 10v7"/><circle cx="7.5" cy="7" r="0.8" fill="currentColor" stroke="none"/></svg>
+        <div><strong>LinkedIn</strong><span>Dawson Aerospace Club</span></div>
       </a>
-
-
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="assets/logo.png" alt="DAC logo">
-        <div>
-          <div class="brand-text">DAC</div>
-          <p>A student-run aerospace and robotics engineering team at Dawson College, across Avionics, Formula FRC, and Rocketry.</p>
-        </div>
+        <a href="index.html" class="brand"><img src="assets/logo.png" alt=""><span class="brand-text">DAC<span>Dawson Aerospace Club</span></span></a>
+        <p>A student-run aerospace engineering team at Dawson College — avionics, Formula SAE, rocketry and Launch Canada.</p>
       </div>
       <div class="footer-col">
-        <h4>Site</h4>
-        <a href="#who-we-are">Who We Are</a>
-        <a href="#projects">Projects</a>
-        <a href="#partners">Partners</a>
-        <a href="documentation.html">Documentation</a>
+        <h4>Explore</h4>
+        <a href="index.html#about">About</a>
+        <a href="index.html#programs">Programs</a>
+        <a href="index.html#partners">Partners</a>
+        <a href="documentation.html">Documents</a>
         <a href="games.html">Games</a>
       </div>
       <div class="footer-col">
-        <h4>Get Involved</h4>
-        <a href="#donate">Donate</a>
-        <a href="#contact">Contact</a>
-        <a href="admin.html">Team Admin</a>
+        <h4>Get involved</h4>
+        <a href="index.html#contact">Join the club</a>
+        <a href="index.html#donate">Donate</a>
+        <a href="index.html#partners">Sponsor us</a>
+        <a href="admin.html">Team admin</a>
       </div>
       <div class="footer-col">
         <h4>Connect</h4>
-        <a href="https://www.instagram.com/dc_aero_club?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" rel="noopener">Instagram</a>
-        <a href="https://www.linkedin.com/company/dawson-aerospace-club/posts/?feedView=all" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/SaffronWare/DawsonAerospaceCode" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/dc_aero_club" target="_blank" rel="noopener">Instagram</a>
         <a href="https://discord.gg/kWZ3e8mYua" target="_blank" rel="noopener">Discord</a>
+        <a href="https://github.com/SaffronWare/DawsonAerospaceCode" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/company/dawson-aerospace-club/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year"></span> DAC — Dawson Aerospace Club</span>
-      <span>Meis Manibus Astra</span>
+      <span>© <span id="year">2026</span> Dawson Aerospace Club</span>
+      <em>Meis Manibus Astra</em>
     </div>
   </div>
 </footer>

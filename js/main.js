@@ -1,103 +1,229 @@
 /* =========================================================
-   DAC — site behavior
-   Photo-slot driven site. Every photo's URL (and, for sponsors,
-   name/link) lives in a single shared manifest file committed
-   to the repo at assets/photo-manifest.json — read by every
-   visitor directly from raw.githubusercontent.com, and written
-   only via the /api/upload serverless function from admin.html.
-   This is what makes an uploaded photo visible to everyone, not
-   just the browser that uploaded it.
+   DAC — site behaviour (shared by every page)
+
+   Photos: every photo's URL (and, for sponsors, name/link) lives
+   in one shared manifest committed to the repo at
+   assets/photo-manifest.json. Visitors read it straight from
+   raw.githubusercontent.com; admin.html writes it through the
+   /api/upload serverless function. See README.md.
    ========================================================= */
 
-// Must match the repo api/upload.js writes to. If you point
-// GITHUB_REPO at a different repo in Vercel, update this too.
+// Must match the repo api/upload.js writes to.
 const MANIFEST_REPO = { owner: "SaffronWare", repo: "DawsonAerospaceWebsiteV100000", branch: "main" };
 const MANIFEST_PATH = "assets/photo-manifest.json";
 
+// Every photo slot on the site. To add one: add it here, then put an
+// element with data-photo-slot="<id>" in the page. admin.html picks it up.
 const SLOT_REGISTRY = [
-  {
-    group: "Who We Are",
-    slots: [
-      { id: "who-we-are", label: "Team / shop photo", folder: "site" }
-    ]
-  },
-  {
-    group: "Avionics",
-    slots: [
-      { id: "avionics-current-1", label: "Current project — main photo", folder: "projects" },
-      { id: "avionics-current-2", label: "Current project — photo 2", folder: "projects" },
-      { id: "avionics-current-3", label: "Current project — photo 3", folder: "projects" },
-      { id: "avionics-future-1", label: "Future project photo", folder: "projects" }
-    ]
-  },
-  {
-    group: "Formula FRC",
-    slots: [
-      { id: "formula-frc-current-1", label: "Current project — main photo", folder: "projects" },
-      { id: "formula-frc-current-2", label: "Current project — photo 2", folder: "projects" },
-      { id: "formula-frc-current-3", label: "Current project — photo 3", folder: "projects" },
-      { id: "formula-frc-future-1", label: "Future project photo", folder: "projects" }
-    ]
-  },
-  {
-    group: "Rocketry",
-    slots: [
-      { id: "rocketry-current-1", label: "Current project — main photo", folder: "projects" },
-      { id: "rocketry-current-2", label: "Current project — photo 2", folder: "projects" },
-      { id: "rocketry-current-3", label: "Current project — photo 3", folder: "projects" },
-      { id: "rocketry-future-1", label: "Future project photo", folder: "projects" }
-    ]
-  },
-  {
-    group: "Launch Canada",
-    slots: [
-      { id: "launch-canada-1", label: "Rocket Assembly", folder: "projects" },
-      { id: "launch-canada-2", label: "Field Test", folder: "projects" },
-      { id: "launch-canada-3", label: "Launch Pad", folder: "projects" },
-      { id: "launch-canada-future-1", label: "Intercollegiate Challenge", folder: "projects" }
-    ]
-  },
-  {
-    group: "Donate",
-    slots: [
-      { id: "donate", label: "Donate section photo", folder: "site" }
-    ]
-  },
-  {
-    group: "Partners",
-    slots: [
-      { id: "sponsor-1", label: "Sponsor 1", folder: "sponsors", sponsor: true },
-      { id: "sponsor-2", label: "Sponsor 2", folder: "sponsors", sponsor: true },
-      { id: "sponsor-3", label: "Sponsor 3", folder: "sponsors", sponsor: true },
-      { id: "sponsor-4", label: "Sponsor 4", folder: "sponsors", sponsor: true }
-    ]
-  }
+  { group: "Who We Are", slots: [
+    { id: "who-we-are", label: "Team / shop photo", folder: "site" }
+  ]},
+  { group: "Avionics", slots: [
+    { id: "avionics-current-1", label: "Current project — main photo", folder: "projects" },
+    { id: "avionics-current-2", label: "Current project — photo 2", folder: "projects" },
+    { id: "avionics-current-3", label: "Current project — photo 3", folder: "projects" },
+    { id: "avionics-future-1", label: "Next project — wide photo", folder: "projects" }
+  ]},
+  { group: "Formula SAE", slots: [
+    { id: "formula-frc-current-1", label: "Current project — main photo", folder: "projects" },
+    { id: "formula-frc-current-2", label: "Current project — photo 2", folder: "projects" },
+    { id: "formula-frc-current-3", label: "Current project — photo 3", folder: "projects" },
+    { id: "formula-frc-future-1", label: "Next project — wide photo", folder: "projects" }
+  ]},
+  { group: "Rocketry", slots: [
+    { id: "rocketry-current-1", label: "Current project — main photo", folder: "projects" },
+    { id: "rocketry-current-2", label: "Current project — photo 2", folder: "projects" },
+    { id: "rocketry-current-3", label: "Current project — photo 3", folder: "projects" },
+    { id: "rocketry-future-1", label: "Next project — wide photo", folder: "projects" }
+  ]},
+  { group: "Launch Canada", slots: [
+    { id: "launch-canada-1", label: "Main photo", folder: "projects" },
+    { id: "launch-canada-2", label: "Photo 2", folder: "projects" },
+    { id: "launch-canada-3", label: "Photo 3", folder: "projects" },
+    { id: "launch-canada-future-1", label: "Next project — wide photo", folder: "projects" }
+  ]},
+  { group: "Donate", slots: [
+    { id: "donate", label: "Donate section photo", folder: "site" }
+  ]},
+  { group: "Partners", slots: [
+    { id: "sponsor-1", label: "Sponsor 1", folder: "sponsors", sponsor: true },
+    { id: "sponsor-2", label: "Sponsor 2", folder: "sponsors", sponsor: true },
+    { id: "sponsor-3", label: "Sponsor 3", folder: "sponsors", sponsor: true },
+    { id: "sponsor-4", label: "Sponsor 4", folder: "sponsors", sponsor: true },
+    { id: "sponsor-5", label: "Sponsor 5", folder: "sponsors", sponsor: true },
+    { id: "sponsor-6", label: "Sponsor 6", folder: "sponsors", sponsor: true }
+  ]}
 ];
 
 const DAC = (() => {
   const THEME_KEY = "dac_theme";
+  const ADMIN_KEY = "dac_admin_password";
   let manifest = {};
 
-  /* ---------- shared manifest (read: public, no auth needed) ---------- */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  function escapeHtml(str) {
+    return String(str ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
+  const PLACEHOLDER_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5.5-5.5L3 19"/></svg>`;
+
+  /* ---------- manifest ---------- */
   async function fetchManifest() {
-    const url = `https://raw.githubusercontent.com/${MANIFEST_REPO.owner}/${MANIFEST_REPO.repo}/${MANIFEST_REPO.branch}/${MANIFEST_PATH}?t=${Date.now()}`;
+    const { owner, repo, branch } = MANIFEST_REPO;
+    const url = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${MANIFEST_PATH}?t=${Date.now()}`;
     try {
       const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) return {}; // manifest not created yet — every slot just renders empty
-      return await res.json();
+      return res.ok ? await res.json() : {};
     } catch (e) {
       console.error("Could not load photo manifest", e);
       return {};
     }
   }
+  const slotUrl = (id) => (manifest[id] && manifest[id].url) || "";
+  const sponsorMeta = (id) => ({ name: (manifest[id] || {}).name || "", link: (manifest[id] || {}).link || "" });
 
-  function getSlotUrl(slotId) { return (manifest[slotId] && manifest[slotId].url) || ""; }
-  function getSponsorMeta(slotId) {
-    const entry = manifest[slotId] || {};
-    return { name: entry.name || "", link: entry.link || "" };
+  /* ---------- theme (dark by default) ---------- */
+  function initTheme() {
+    const btn = $("#theme-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem(THEME_KEY, next);
+    });
   }
 
-  /* ---------- writes: go through /api/upload (needs the token, server-side only) ---------- */
+  /* ---------- header: mobile menu, scrolled state, current page ---------- */
+  function initHeader() {
+    const header = $(".site-header");
+    const toggle = $("#nav-toggle");
+    const menu = $("#mobile-nav");
+    if (!header) return;
+
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 24 || (menu && menu.classList.contains("open")));
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if (toggle && menu) {
+      toggle.addEventListener("click", () => {
+        const open = menu.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+        onScroll();
+      });
+      $$("a", menu).forEach((a) => a.addEventListener("click", () => {
+        menu.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        onScroll();
+      }));
+    }
+
+    const page = location.pathname.split("/").pop() || "index.html";
+    $$(".main-nav a, .mobile-nav a").forEach((a) => {
+      if (a.getAttribute("href") === page) a.setAttribute("aria-current", "page");
+    });
+  }
+
+  /* ---------- hero photo: assets/photo1.jpg (or .png) ---------- */
+  function initHeroPhoto() {
+    const img = $("#hero-img");
+    if (!img) return;
+    img.addEventListener("error", () => {
+      if (!img.dataset.triedPng) { img.dataset.triedPng = "1"; img.src = "assets/photo1.png"; }
+      else img.remove();
+    });
+  }
+
+  /* ---------- fill every [data-photo-slot] ---------- */
+  function renderPhotoSlots() {
+    $$("[data-photo-slot]").forEach((el) => {
+      const url = slotUrl(el.dataset.photoSlot);
+      const label = el.dataset.photoLabel || "Photo";
+      el.innerHTML = url
+        ? `<img src="${escapeHtml(url)}" alt="${escapeHtml(label)}" loading="lazy" decoding="async">`
+        : `<div class="slot-empty">${PLACEHOLDER_SVG}<span>${escapeHtml(label)}</span></div>`;
+    });
+  }
+
+  /* ---------- sponsors: logo + name + link, hidden when empty ---------- */
+  function renderSponsors() {
+    $$("[data-sponsor-slot]").forEach((card) => {
+      const id = card.dataset.sponsorSlot;
+      const meta = sponsorMeta(id);
+      const hasLogo = !!slotUrl(id);
+      card.classList.toggle("is-empty", !hasLogo && !meta.name);
+
+      const nameEl = $("[data-sponsor-name]", card);
+      if (nameEl) nameEl.textContent = meta.name;
+
+      const img = $("img", card);
+      if (img && meta.name) img.alt = `${meta.name} logo`;
+
+      if (meta.link) {
+        card.setAttribute("href", meta.link);
+        card.setAttribute("target", "_blank");
+        card.setAttribute("rel", "noopener");
+      } else {
+        card.removeAttribute("href");
+      }
+    });
+  }
+
+  /* ---------- programs: tabs ---------- */
+  function initProgramTabs() {
+    const tabs = $$(".program-tab");
+    if (!tabs.length) return;
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        $("#" + t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (e) => {
+        const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (dir) { e.preventDefault(); select(tabs[(i + dir + tabs.length) % tabs.length], true); }
+      });
+    });
+    select(tabs[0]);
+  }
+
+  /* ---------- reveal-on-scroll ---------- */
+  function initReveal() {
+    const els = $$(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("in")); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- games page overlay ---------- */
+  function initGameOverlay() {
+    const overlay = $("#game-overlay");
+    if (!overlay) return;
+    const frame = $("#game-overlay-frame");
+    const title = $("#game-overlay-title");
+    const close = () => { overlay.classList.remove("open"); frame.src = "about:blank"; document.body.style.overflow = ""; };
+    $$("[data-game-src]").forEach((btn) => btn.addEventListener("click", () => {
+      frame.src = btn.dataset.gameSrc;
+      title.textContent = btn.dataset.gameTitle || "";
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }));
+    $("#game-overlay-close").addEventListener("click", close);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("open")) close(); });
+  }
+
+  /* =========================================================
+     Admin — photo manager (admin.html only)
+     ========================================================= */
   function readFileAsBase64(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -108,278 +234,133 @@ const DAC = (() => {
   }
 
   async function callPhotoApi(payload) {
+    const password = sessionStorage.getItem(ADMIN_KEY) || "";
     const res = await fetch("/api/upload", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ ...payload, password })
     });
     let data;
-    try {
-      data = await res.json();
-    } catch (e) {
-      throw new Error("Upload endpoint returned an unexpected response.");
-    }
+    try { data = await res.json(); } catch (e) { throw new Error("The upload endpoint isn't reachable here — use the live site."); }
     if (!res.ok) throw new Error(data.error || "Request failed");
     return data;
   }
 
-  async function uploadSlotPhoto(slotId, file, folder) {
-    const base64 = await readFileAsBase64(file);
-    return callPhotoApi({ action: "upload", slotId, filename: file.name, base64, folder });
-  }
-
-  async function clearSlotPhoto(slotId) {
-    return callPhotoApi({ action: "clear", slotId });
-  }
-
-  async function saveSponsorMeta(slotId, name, link) {
-    return callPhotoApi({ action: "meta", slotId, name, link });
-  }
-
-  /* ---------- theme — defaults to light regardless of system preference ---------- */
-  function initTheme() {
-    const stored = localStorage.getItem(THEME_KEY);
-    const theme = stored === "dark" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", theme);
-
-    const toggle = document.getElementById("theme-toggle");
-    if (toggle) {
-      toggle.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme");
-        const next = current === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        localStorage.setItem(THEME_KEY, next);
-      });
-    }
-  }
-
-  /* ---------- mobile nav ---------- */
-  function initMobileNav() {
-    const toggle = document.getElementById("nav-toggle");
-    const menu = document.getElementById("mobile-nav");
-    if (!toggle || !menu) return;
-    toggle.addEventListener("click", () => menu.classList.toggle("open"));
-    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => menu.classList.remove("open")));
-  }
-
-  function escapeHtml(str) {
-    return String(str ?? "").replace(/[&<>"']/g, (m) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[m]));
-  }
-  function escapeAttr(str) { return escapeHtml(str); }
-
-  function placeholderSvg() {
-    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5.5-5.5L3 19"/></svg>`;
-  }
-
-  /* ---------- hero photo: assets/photo1.jpg or .png, added directly to the repo ---------- */
-  function initHeroPhoto() {
-    const wrap = document.getElementById("hero-photo");
-    const img = document.getElementById("hero-img");
-    if (!wrap || !img) return;
-    let triedPng = false;
-    img.addEventListener("error", () => {
-      if (!triedPng) {
-        triedPng = true;
-        img.src = "assets/photo1.png";
-      } else {
-        wrap.innerHTML = `<div class="slot-empty">${placeholderSvg()}<span>Add assets/photo1.jpg or photo1.png to the repo</span></div>`;
-      }
-    });
-    img.src = "assets/photo1.jpg";
-  }
-
-  /* ---------- render: fill every [data-photo-slot] element on the public site ---------- */
-  function renderPhotoSlots() {
-    document.querySelectorAll("[data-photo-slot]").forEach((el) => {
-      const slotId = el.dataset.photoSlot;
-      const url = getSlotUrl(slotId);
-      const label = el.dataset.photoLabel || "Photo";
-      if (url) {
-        el.innerHTML = `<img src="${escapeAttr(url)}" alt="${escapeAttr(label)}" loading="lazy">`;
-      } else {
-        el.innerHTML = `<div class="slot-empty">${placeholderSvg()}<span>${escapeHtml(label)}</span></div>`;
-      }
-    });
-  }
-
-  /* ---------- render: sponsors (photo + name + optional link) ---------- */
-  function renderSponsors() {
-    document.querySelectorAll("[data-sponsor-slot]").forEach((wrapper) => {
-      const slotId = wrapper.dataset.sponsorSlot;
-      const meta = getSponsorMeta(slotId);
-      const nameEl = wrapper.querySelector("[data-sponsor-name]");
-      if (nameEl) {
-        nameEl.textContent = meta.name || "";
-        nameEl.style.display = meta.name ? "block" : "none";
-      }
-      if (meta.link) {
-        wrapper.style.cursor = "pointer";
-        wrapper.onclick = () => window.open(meta.link, "_blank", "noopener");
-      } else {
-        wrapper.style.cursor = "";
-        wrapper.onclick = null;
-      }
-    });
-  }
-
-  /* ---------- division panel horizontal scroller (Projects section) ---------- */
-  function initDivisionScroller() {
-    const scroller = document.getElementById("division-scroller");
-    if (!scroller) return;
-    const panels = Array.from(scroller.querySelectorAll(".division-panel"));
-    const dots = Array.from(document.querySelectorAll(".division-dot"));
-    const prevBtn = document.getElementById("division-prev");
-    const nextBtn = document.getElementById("division-next");
-
-    function goTo(index) {
-      const clamped = Math.max(0, Math.min(panels.length - 1, index));
-      scroller.scrollTo({ left: clamped * scroller.clientWidth, behavior: "smooth" });
-    }
-    function currentIndex() { return Math.round(scroller.scrollLeft / scroller.clientWidth); }
-    function updateDots() {
-      const idx = currentIndex();
-      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
-    }
-
-    dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
-    if (prevBtn) prevBtn.addEventListener("click", () => goTo(currentIndex() - 1));
-    if (nextBtn) nextBtn.addEventListener("click", () => goTo(currentIndex() + 1));
-
-    let scrollTimer;
-    scroller.addEventListener("scroll", () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(updateDots, 80);
-    });
-    updateDots();
-  }
-
-  /* ---------- admin: photo manager ---------- */
   function slotCardHtml(slot) {
-    const meta = slot.sponsor ? getSponsorMeta(slot.id) : null;
+    const meta = slot.sponsor ? sponsorMeta(slot.id) : null;
     return `
-      <div class="slot-card bracket" data-slot-card="${slot.id}">
-        <div class="tick-tr"></div><div class="tick-bl"></div>
-        <div class="slot-card-title">${escapeHtml(slot.label)}</div>
-        <div class="photo-slot" data-photo-slot="${slot.id}" data-photo-label="${escapeAttr(slot.label)}"></div>
+      <div class="slot-card card" data-slot-card="${slot.id}">
+        <div>
+          <div class="slot-card-title">${escapeHtml(slot.label)}</div>
+          <div class="slot-card-id">${slot.id}</div>
+        </div>
+        <div class="photo-slot${slot.sponsor ? " fit-contain" : ""}" data-photo-slot="${slot.id}" data-photo-label="${escapeHtml(slot.label)}"></div>
         ${slot.sponsor ? `
         <div class="sponsor-fields">
-          <input type="text" placeholder="Sponsor name" data-sponsor-name-input value="${escapeAttr(meta.name)}">
-          <input type="url" placeholder="https://sponsor-website.com" data-sponsor-link-input value="${escapeAttr(meta.link)}">
+          <input type="text" placeholder="Sponsor name" aria-label="Sponsor name" data-sponsor-name-input value="${escapeHtml(meta.name)}">
+          <input type="url" placeholder="https://sponsor-website.com" aria-label="Sponsor website" data-sponsor-link-input value="${escapeHtml(meta.link)}">
         </div>` : ""}
-        <input type="file" accept="image/*" class="slot-card-file" data-slot-file>
+        <input type="file" accept="image/*" class="slot-card-file" aria-label="Choose photo for ${escapeHtml(slot.label)}" data-slot-file>
         <div class="slot-card-actions">
           <button class="btn btn-primary btn-sm" data-slot-upload>Upload</button>
-          <button class="btn btn-ghost btn-sm" data-slot-clear ${getSlotUrl(slot.id) ? "" : "disabled"}>Remove</button>
+          <button class="btn btn-ghost btn-sm" data-slot-clear ${slotUrl(slot.id) ? "" : "disabled"}>Remove</button>
         </div>
-        <div class="slot-card-status" data-slot-status></div>
+        <div class="slot-card-status" data-slot-status role="status"></div>
       </div>`;
   }
 
   function renderAdminPhotoManager() {
-    const root = document.getElementById("photo-manager");
+    const root = $("#photo-manager");
     if (!root) return;
 
-    root.innerHTML = SLOT_REGISTRY.map(
-      (group) => `
-      <div class="photo-manager-group">
-        <div class="photo-manager-group-title">${escapeHtml(group.group)}</div>
-        <div class="slot-manager-grid">
-          ${group.slots.map(slotCardHtml).join("")}
-        </div>
-      </div>`
-    ).join("");
+    const pw = $("#admin-password");
+    if (pw) {
+      pw.value = sessionStorage.getItem(ADMIN_KEY) || "";
+      pw.addEventListener("input", () => sessionStorage.setItem(ADMIN_KEY, pw.value));
+    }
 
-    renderPhotoSlots(); // fill the just-created placeholders using the loaded manifest
+    root.innerHTML = SLOT_REGISTRY.map((group) => `
+      <section class="photo-manager-group">
+        <div class="photo-manager-group-title">${escapeHtml(group.group)} <span>${group.slots.length} slot${group.slots.length > 1 ? "s" : ""}</span></div>
+        <div class="slot-manager-grid">${group.slots.map(slotCardHtml).join("")}</div>
+      </section>`).join("");
 
-    const allSlots = SLOT_REGISTRY.flatMap((g) => g.slots);
-    allSlots.forEach((slot) => {
-      const card = root.querySelector(`[data-slot-card="${slot.id}"]`);
-      if (!card) return;
+    renderPhotoSlots();
 
-      const fileInput = card.querySelector("[data-slot-file]");
-      const uploadBtn = card.querySelector("[data-slot-upload]");
-      const clearBtn = card.querySelector("[data-slot-clear]");
-      const statusEl = card.querySelector("[data-slot-status]");
-      const nameInput = card.querySelector("[data-sponsor-name-input]");
-      const linkInput = card.querySelector("[data-sponsor-link-input]");
+    const refresh = async () => { manifest = await fetchManifest(); renderPhotoSlots(); };
 
-      function setStatus(text, kind) {
-        statusEl.textContent = text;
-        statusEl.className = "slot-card-status" + (kind ? " " + kind : "");
-      }
+    SLOT_REGISTRY.flatMap((g) => g.slots).forEach((slot) => {
+      const card = $(`[data-slot-card="${slot.id}"]`, root);
+      const fileInput = $("[data-slot-file]", card);
+      const uploadBtn = $("[data-slot-upload]", card);
+      const clearBtn = $("[data-slot-clear]", card);
+      const statusEl = $("[data-slot-status]", card);
+      const nameInput = $("[data-sponsor-name-input]", card);
+      const linkInput = $("[data-sponsor-link-input]", card);
 
-      if (slot.sponsor && (nameInput || linkInput)) {
+      const setStatus = (text, kind = "") => { statusEl.textContent = text; statusEl.className = "slot-card-status " + kind; };
+
+      if (slot.sponsor) {
         const saveMeta = async () => {
           setStatus("Saving…");
           try {
-            await saveSponsorMeta(slot.id, nameInput ? nameInput.value.trim() : "", linkInput ? linkInput.value.trim() : "");
-            manifest = await fetchManifest();
-            renderSponsors();
+            await callPhotoApi({ action: "meta", slotId: slot.id, name: nameInput.value.trim(), link: linkInput.value.trim() });
+            await refresh();
             setStatus("Saved.", "ok");
-          } catch (err) {
-            setStatus(`Failed: ${err.message}`, "warn");
-          }
+          } catch (err) { setStatus(`Failed: ${err.message}`, "warn"); }
         };
-        if (nameInput) nameInput.addEventListener("change", saveMeta);
-        if (linkInput) linkInput.addEventListener("change", saveMeta);
+        nameInput.addEventListener("change", saveMeta);
+        linkInput.addEventListener("change", saveMeta);
       }
 
       uploadBtn.addEventListener("click", async () => {
         const file = fileInput.files && fileInput.files[0];
-        if (!file) {
-          setStatus("Choose a file first.", "warn");
-          return;
-        }
+        if (!file) return setStatus("Choose a file first.", "warn");
         uploadBtn.disabled = true;
         setStatus(`Uploading ${file.name}…`);
         try {
-          await uploadSlotPhoto(slot.id, file, slot.folder);
-          manifest = await fetchManifest();
-          renderPhotoSlots();
-          renderSponsors();
+          const base64 = await readFileAsBase64(file);
+          await callPhotoApi({ action: "upload", slotId: slot.id, filename: file.name, base64, folder: slot.folder });
+          await refresh();
           clearBtn.disabled = false;
-          setStatus("Uploaded — visible to everyone now.", "ok");
           fileInput.value = "";
-        } catch (err) {
-          setStatus(`Failed: ${err.message}`, "warn");
-        } finally {
-          uploadBtn.disabled = false;
-        }
+          setStatus("Uploaded — live for everyone.", "ok");
+        } catch (err) { setStatus(`Failed: ${err.message}`, "warn"); }
+        finally { uploadBtn.disabled = false; }
       });
 
       clearBtn.addEventListener("click", async () => {
+        if (!confirm(`Remove the photo from "${slot.label}"? The file stays in the repo.`)) return;
         clearBtn.disabled = true;
         setStatus("Removing…");
         try {
-          await clearSlotPhoto(slot.id);
-          manifest = await fetchManifest();
-          renderPhotoSlots();
-          renderSponsors();
+          await callPhotoApi({ action: "clear", slotId: slot.id });
+          await refresh();
           setStatus("Removed for everyone.", "ok");
-        } catch (err) {
-          setStatus(`Failed: ${err.message}`, "warn");
-          clearBtn.disabled = false;
-        }
+        } catch (err) { setStatus(`Failed: ${err.message}`, "warn"); clearBtn.disabled = false; }
       });
     });
   }
 
   /* ---------- init ---------- */
   async function init() {
+    document.documentElement.classList.add("js");
     initTheme();
-    initMobileNav();
+    initHeader();
     initHeroPhoto();
-    initDivisionScroller();
+    initProgramTabs();
+    initReveal();
+    initGameOverlay();
 
-    manifest = await fetchManifest();
-    renderPhotoSlots();
-    renderSponsors();
-    renderAdminPhotoManager();
+    const year = $("#year");
+    if (year) year.textContent = new Date().getFullYear();
 
-    const yearEl = document.getElementById("year");
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    if ($("[data-photo-slot]") || $("#photo-manager")) {
+      manifest = await fetchManifest();
+      renderPhotoSlots();
+      renderSponsors();
+      renderAdminPhotoManager();
+    }
   }
 
   return { init };

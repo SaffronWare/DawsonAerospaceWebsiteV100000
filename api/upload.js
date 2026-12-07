@@ -17,6 +17,11 @@
 // Required environment variable (set in Vercel, never in code):
 //   gurt — GitHub personal access token (Contents: read/write, scoped to this repo only)
 //
+// Optional:
+//   ADMIN_PASSWORD — when set, every request must include the same value as
+//                    "password" (typed into admin.html). Without it, anyone who
+//                    finds this endpoint can change the site's photos.
+//
 // The repo defaults to DEFAULT_REPO_URL below. Override with GITHUB_REPO
 // if you want uploads to go somewhere else. GITHUB_BRANCH defaults to "main".
 
@@ -92,10 +97,18 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { action = "upload", filename, base64, folder, slotId, name, link } = req.body || {};
+    const { action = "upload", filename, base64, folder, slotId, name, link, password } = req.body || {};
 
-    if (!slotId) {
-      return res.status(400).json({ error: "slotId is required" });
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    if (adminPassword && password !== adminPassword) {
+      return res.status(401).json({ error: "Wrong admin password." });
+    }
+
+    if (!["upload", "meta", "clear"].includes(action)) {
+      return res.status(400).json({ error: "Unknown action" });
+    }
+    if (!slotId || !/^[a-z0-9-]{1,64}$/.test(slotId)) {
+      return res.status(400).json({ error: "A valid slotId is required" });
     }
 
     const parsed = parseOwnerRepo(process.env.GITHUB_REPO || DEFAULT_REPO_URL);
@@ -116,6 +129,9 @@ export default async function handler(req, res) {
       const allowedFolders = ["projects", "sponsors", "site"];
       const safeFolder = allowedFolders.includes(folder) ? folder : "site";
       const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, "-").toLowerCase();
+      if (!/\.(jpe?g|png|webp|gif|avif)$/.test(safeName)) {
+        return res.status(400).json({ error: "Only image files (jpg, png, webp, gif, avif) can be uploaded." });
+      }
       const path = `assets/uploads/${safeFolder}/${Date.now()}-${safeName}`;
 
       const uploadRes = await githubRequest(
