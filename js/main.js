@@ -42,9 +42,6 @@ const SLOT_REGISTRY = [
     { id: "launch-canada-3", label: "Photo 3", folder: "projects" },
     { id: "launch-canada-future-1", label: "Next project — wide photo", folder: "projects" }
   ]},
-  { group: "Donate", slots: [
-    { id: "donate", label: "Donate section photo", folder: "site" }
-  ]},
   { group: "Partners", slots: [
     { id: "sponsor-1", label: "Sponsor 1", folder: "sponsors", sponsor: true },
     { id: "sponsor-2", label: "Sponsor 2", folder: "sponsors", sponsor: true },
@@ -56,7 +53,6 @@ const SLOT_REGISTRY = [
 ];
 
 const DAC = (() => {
-  const THEME_KEY = "dac_theme";
   const ADMIN_KEY = "dac_admin_password";
   let manifest = {};
 
@@ -66,8 +62,6 @@ const DAC = (() => {
   function escapeHtml(str) {
     return String(str ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
-
-  const PLACEHOLDER_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5.5-5.5L3 19"/></svg>`;
 
   /* ---------- manifest ---------- */
   async function fetchManifest() {
@@ -83,17 +77,6 @@ const DAC = (() => {
   }
   const slotUrl = (id) => (manifest[id] && manifest[id].url) || "";
   const sponsorMeta = (id) => ({ name: (manifest[id] || {}).name || "", link: (manifest[id] || {}).link || "" });
-
-  /* ---------- theme (dark by default) ---------- */
-  function initTheme() {
-    const btn = $("#theme-toggle");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem(THEME_KEY, next);
-    });
-  }
 
   /* ---------- header: mobile menu, scrolled state, current page ---------- */
   function initHeader() {
@@ -142,7 +125,7 @@ const DAC = (() => {
       const label = el.dataset.photoLabel || "Photo";
       el.innerHTML = url
         ? `<img src="${escapeHtml(url)}" alt="${escapeHtml(label)}" loading="lazy" decoding="async">`
-        : `<div class="slot-empty">${PLACEHOLDER_SVG}<span>${escapeHtml(label)}</span></div>`;
+        : `<div class="slot-empty">${escapeHtml(label)}</div>`;
     });
   }
 
@@ -168,39 +151,6 @@ const DAC = (() => {
         card.removeAttribute("href");
       }
     });
-  }
-
-  /* ---------- programs: tabs ---------- */
-  function initProgramTabs() {
-    const tabs = $$(".program-tab");
-    if (!tabs.length) return;
-    const select = (tab, focus) => {
-      tabs.forEach((t) => {
-        const on = t === tab;
-        t.setAttribute("aria-selected", String(on));
-        t.tabIndex = on ? 0 : -1;
-        $("#" + t.getAttribute("aria-controls")).hidden = !on;
-      });
-      if (focus) tab.focus();
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => select(tab));
-      tab.addEventListener("keydown", (e) => {
-        const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-        if (dir) { e.preventDefault(); select(tabs[(i + dir + tabs.length) % tabs.length], true); }
-      });
-    });
-    select(tabs[0]);
-  }
-
-  /* ---------- reveal-on-scroll ---------- */
-  function initReveal() {
-    const els = $$(".reveal");
-    if (!("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("in")); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    els.forEach((el) => io.observe(el));
   }
 
   /* ---------- games page overlay ---------- */
@@ -249,7 +199,7 @@ const DAC = (() => {
   function slotCardHtml(slot) {
     const meta = slot.sponsor ? sponsorMeta(slot.id) : null;
     return `
-      <div class="slot-card card" data-slot-card="${slot.id}">
+      <div class="slot-card" data-slot-card="${slot.id}">
         <div>
           <div class="slot-card-title">${escapeHtml(slot.label)}</div>
           <div class="slot-card-id">${slot.id}</div>
@@ -262,8 +212,8 @@ const DAC = (() => {
         </div>` : ""}
         <input type="file" accept="image/*" class="slot-card-file" aria-label="Choose photo for ${escapeHtml(slot.label)}" data-slot-file>
         <div class="slot-card-actions">
-          <button class="btn btn-primary btn-sm" data-slot-upload>Upload</button>
-          <button class="btn btn-ghost btn-sm" data-slot-clear ${slotUrl(slot.id) ? "" : "disabled"}>Remove</button>
+          <button class="btn btn-sm" data-slot-upload>Upload</button>
+          <button class="btn btn-outline btn-sm" data-slot-clear ${slotUrl(slot.id) ? "" : "disabled"}>Remove</button>
         </div>
         <div class="slot-card-status" data-slot-status role="status"></div>
       </div>`;
@@ -281,7 +231,7 @@ const DAC = (() => {
 
     root.innerHTML = SLOT_REGISTRY.map((group) => `
       <section class="photo-manager-group">
-        <div class="photo-manager-group-title">${escapeHtml(group.group)} <span>${group.slots.length} slot${group.slots.length > 1 ? "s" : ""}</span></div>
+        <h2>${escapeHtml(group.group)}</h2>
         <div class="slot-manager-grid">${group.slots.map(slotCardHtml).join("")}</div>
       </section>`).join("");
 
@@ -344,12 +294,8 @@ const DAC = (() => {
 
   /* ---------- init ---------- */
   async function init() {
-    document.documentElement.classList.add("js");
-    initTheme();
     initHeader();
     initHeroPhoto();
-    initProgramTabs();
-    initReveal();
     initGameOverlay();
 
     const year = $("#year");

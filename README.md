@@ -6,18 +6,27 @@ from the `main` branch. Plain HTML/CSS/JS, no build step.
 ## Files
 
 ```
-index.html           Homepage: hero, About, Programs (tabs), Partners, Donate, Contact
-documentation.html   Club documents (PDFs in assets/)
-games.html           Club arcade (pygbag games in assets/games/<slug>/)
+index.html           Homepage: hero, About, Programs, Partners, Get involved, Contact
+documentation.html   Club documents table (PDFs in assets/)
+games.html           Club games (pygbag games in assets/games/<slug>/)
 admin.html           Photo manager — upload photos into slots on the site
-css/styles.css       All styles; dark theme by default, light via the header toggle
-js/main.js           Theme, header, program tabs, photo slots, sponsors, admin manager
+css/styles.css       All styles. Type scale, spacing steps and colours are listed at the top.
+js/main.js           Header, photo slots, sponsors, games overlay, admin manager
 api/upload.js        Vercel serverless function that commits uploads to this repo
 assets/              Logo, hero photo, PDFs, uploaded photos, photo-manifest.json
 ```
 
 The header and footer are repeated in each HTML page — if you change a nav link,
 change it in all four.
+
+## Design rules
+
+Keep new additions consistent with these:
+- Fonts: Archivo (headings), IBM Plex Sans (body), IBM Plex Mono (small labels only).
+- One accent colour (`--accent`). No gradients, shadows, emoji or icon-card grids.
+- Square corners (2px), thin grey rules instead of boxes.
+- Plain, factual copy. Dates and numbers must be real; avoid "next year".
+- Only one animation: the homepage header filling in on scroll.
 
 ## Editing text
 

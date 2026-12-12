@@ -1,63 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Games — DAC</title>
+<title>Games — Dawson Aerospace Club</title>
 <meta name="description" content="Play games built by Dawson Aerospace Club members, right in your browser.">
-<meta name="theme-color" content="#070b14">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
-<script>document.documentElement.dataset.theme = localStorage.getItem("dac_theme") === "light" ? "light" : "dark"; document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
-    <a href="index.html" class="brand" aria-label="DAC home">
+    <a href="index.html" class="brand">
       <img src="assets/logo.png" alt="">
-      <span class="brand-text">DAC<span>Dawson Aerospace Club</span></span>
+      <span class="brand-name">Dawson Aerospace Club</span>
     </a>
     <nav class="main-nav" aria-label="Main">
       <a href="index.html#about">About</a>
       <a href="index.html#programs">Programs</a>
       <a href="index.html#partners">Partners</a>
-      <a href="index.html#donate">Donate</a>
       <a href="documentation.html">Documents</a>
       <a href="games.html">Games</a>
       <a href="index.html#contact">Contact</a>
+      <a href="https://discord.gg/kWZ3e8mYua" class="nav-cta" target="_blank" rel="noopener">Join on Discord</a>
     </nav>
-    <div class="header-actions">
-      <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.5 12H1.9M22.1 12h-2.6M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 14.2A8.5 8.5 0 119.8 3.5a6.8 6.8 0 1010.7 10.7z"/></svg>
-      </button>
-      <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
     <a href="index.html#about">About</a>
     <a href="index.html#programs">Programs</a>
     <a href="index.html#partners">Partners</a>
-    <a href="index.html#donate">Donate</a>
     <a href="documentation.html">Documents</a>
     <a href="games.html">Games</a>
     <a href="index.html#contact">Contact</a>
+    <a href="https://discord.gg/kWZ3e8mYua" target="_blank" rel="noopener">Join on Discord</a>
   </nav>
 </header>
 
 <main>
-  <section class="page-hero">
+  <section class="page-head">
     <div class="wrap">
-      <div class="eyebrow">Games</div>
-      <h1>Club arcade</h1>
-      <p>Games built by DAC members in Python and Pygame, compiled to WebAssembly with <a class="text-link" href="https://github.com/pygame-web/pygbag" target="_blank" rel="noopener">pygbag</a> so they run right in your browser — no install needed.</p>
+      <span class="label">Games</span>
+      <h1>Club games</h1>
+      <p>Games made by members in Python and Pygame, compiled with <a class="text-link" href="https://github.com/pygame-web/pygbag" target="_blank" rel="noopener">pygbag</a> so they run in the browser.</p>
     </div>
   </section>
 
@@ -66,24 +56,21 @@
       <!--
         To add a game:
         1. Build it with pygbag and copy the build/web/ output into assets/games/<slug>/
-        2. Paste this card into the grid below (replacing the placeholder if you like):
+        2. Replace the empty state below with a list:
 
-        <article class="game-card card">
-          <div class="game-thumb"><img src="assets/games/<slug>/thumb.png" alt="<Game name>"></div>
-          <div class="game-card-body">
+        <div class="game-list">
+          <article class="game">
+            <img src="assets/games/<slug>/thumb.png" alt="">
             <h3><Game name></h3>
             <p>What it is, how to play, who made it.</p>
-            <div class="doc-meta">Pygame · WebAssembly</div>
-            <button class="btn btn-primary btn-sm" data-game-src="assets/games/<slug>/index.html" data-game-title="<Game name>">Play</button>
-          </div>
-        </article>
-      -->
-      <div class="tile-grid">
-        <div class="tile-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="18" cy="13.5" r="1" fill="currentColor" stroke="none"/></svg>
-          <strong>First games coming soon</strong>
-          <span>Members are building them now. Want to make one? Ask on Discord.</span>
+            <button class="btn btn-sm" data-game-src="assets/games/<slug>/index.html" data-game-title="<Game name>">Play</button>
+          </article>
         </div>
+      -->
+      <div class="empty-state">
+        <h2>No games yet</h2>
+        <p>The first ones are in progress. If you'd like to make one, ask in the club Discord.</p>
+        <a class="text-link" href="https://discord.gg/kWZ3e8mYua" target="_blank" rel="noopener">Open the Discord</a>
       </div>
     </div>
   </section>
@@ -93,9 +80,7 @@
   <div class="game-frame">
     <div class="game-frame-bar">
       <span id="game-overlay-title"></span>
-      <button class="icon-btn" id="game-overlay-close" aria-label="Close game">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
+      <button id="game-overlay-close">Close</button>
     </div>
     <iframe id="game-overlay-frame" src="about:blank" allow="autoplay; fullscreen" title="Game"></iframe>
   </div>
@@ -103,37 +88,22 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="index.html" class="brand"><img src="assets/logo.png" alt=""><span class="brand-text">DAC<span>Dawson Aerospace Club</span></span></a>
-        <p>A student-run aerospace engineering team at Dawson College — avionics, Formula SAE, rocketry and Launch Canada.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <a href="index.html#about">About</a>
+    <div class="footer-row">
+      <a href="index.html" class="brand"><img src="assets/logo.png" alt=""><span class="brand-name">Dawson Aerospace Club</span></a>
+      <nav class="footer-links" aria-label="Footer">
         <a href="index.html#programs">Programs</a>
         <a href="index.html#partners">Partners</a>
         <a href="documentation.html">Documents</a>
         <a href="games.html">Games</a>
-      </div>
-      <div class="footer-col">
-        <h4>Get involved</h4>
-        <a href="index.html#contact">Join the club</a>
-        <a href="index.html#donate">Donate</a>
-        <a href="index.html#partners">Sponsor us</a>
-        <a href="admin.html">Team admin</a>
-      </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <a href="https://www.instagram.com/dc_aero_club" target="_blank" rel="noopener">Instagram</a>
         <a href="https://discord.gg/kWZ3e8mYua" target="_blank" rel="noopener">Discord</a>
-        <a href="https://github.com/SaffronWare/DawsonAerospaceCode" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/dc_aero_club" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.linkedin.com/company/dawson-aerospace-club/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+        <a href="https://github.com/SaffronWare/DawsonAerospaceCode" target="_blank" rel="noopener">GitHub</a>
+      </nav>
     </div>
-    <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Dawson Aerospace Club</span>
-      <em>Meis Manibus Astra</em>
+    <div class="footer-row">
+      <span>© <span id="year">2026</span> Dawson Aerospace Club · <span class="motto">Meis Manibus Astra</span></span>
+      <nav class="footer-links" aria-label="Admin"><a href="admin.html">Team admin</a></nav>
     </div>
   </div>
 </footer>
