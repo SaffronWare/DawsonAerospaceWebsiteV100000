@@ -142,6 +142,8 @@ const DAC = (() => {
 
       const img = $("img", card);
       if (img && meta.name) img.alt = `${meta.name} logo`;
+      const empty = $(".slot-empty", card);
+      if (empty && meta.name) { empty.className = "slot-wordmark"; empty.textContent = meta.name; }
 
       if (meta.link) {
         card.setAttribute("href", meta.link);

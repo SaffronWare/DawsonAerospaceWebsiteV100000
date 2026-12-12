@@ -246,6 +246,11 @@ p { margin: 0 0 var(--s-2); color: var(--ink-2); }
 .facts dd { margin: 4px 0 0; font-weight: 500; color: var(--ink); }
 .about figure { margin: 0; }
 .about-photo { aspect-ratio: 4 / 5; }
+.payload { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-6); align-items: start; }
+.payload-copy h2 { margin-bottom: var(--s-3); }
+.payload-copy .lead { margin-bottom: var(--s-3); }
+.facts-single { grid-template-columns: 1fr; margin-top: 0; }
+.facts-single div:nth-child(odd) { padding-right: 0; }
 .about figcaption { margin-top: 12px; font-size: var(--t-14); color: var(--ink-3); }
 
 /* =========================================================
@@ -288,6 +293,7 @@ p { margin: 0 0 var(--s-2); color: var(--ink-2); }
 .partner-name { padding: 12px var(--s-2); border-top: 1px solid var(--rule); font-size: var(--t-14); font-weight: 500; color: var(--ink-2); }
 a.partner[href]:hover .partner-name { color: var(--accent); }
 .partner.is-empty { display: none; }
+.partner .slot-wordmark { padding: var(--s-2); font-family: var(--font-head); font-size: var(--t-20); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-align: center; }
 .partner-note { margin-top: var(--s-4); }
 
 /* =========================================================
@@ -395,7 +401,7 @@ input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-col
 @media (max-width: 960px) {
   .main-nav { display: none; }
   .nav-toggle { display: block; }
-  .about, .program, .contact { grid-template-columns: 1fr; gap: var(--s-4); }
+  .about, .program, .contact, .payload { grid-template-columns: 1fr; gap: var(--s-4); }
   .program-reverse .program-media { order: 0; }
   .about-photo { aspect-ratio: 3 / 2; }
   .involve { grid-template-columns: 1fr; gap: var(--s-4); }
